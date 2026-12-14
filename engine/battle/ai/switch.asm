@@ -625,7 +625,7 @@ FindEnemyMonsWithAtLeastQuarterMaxHP:
 	inc hl
 ; hl = MaxHP + 1
 ; bc = [CurHP] * 4
-; BUG: Should be a double left shift to multiply by 4, rather than a double right shift.
+; BUG: Switch AI incorrectly calculates if a Pokémon has at least a quarter of their max HP (see docs/bugs_and_glitches.md)
 	srl c
 	rl b
 	srl c
