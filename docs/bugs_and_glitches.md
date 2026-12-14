@@ -2452,7 +2452,7 @@ This supports up to six entries.
 +	text_start
 +	line "I'm outta here!"
  	done
-
+ 
  _BuenaRadioMidnightText10::
 -	text "…"
 +	text_start
