@@ -625,6 +625,7 @@ FindEnemyMonsWithAtLeastQuarterMaxHP:
 	inc hl
 ; hl = MaxHP + 1
 ; bc = [CurHP] * 4
+; BUG: Should be a double left shift to multiply by 4, rather than a double right shift.
 	srl c
 	rl b
 	srl c
