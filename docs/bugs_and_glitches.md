@@ -1419,6 +1419,32 @@ There is an incorrect assumption about this function made in the AI related code
 ```
 
 
+### Switch AI incorrectly calculates if a Pokémon has at least a quarter of their max HP
+
+In `FindEnemyMonsWithAtLeastQuarterMaxHP`, the AI intends to check if a Pokémon has over 1/4 HP, but this operation is bugged. For Pokémon with >=256 HP, the function correctly identifies these Pokémon as having over 1/4 HP. However, for Pokémon with <256 HP, the function instead finds Pokémon whose current HP is not divisible by 4. This bug results in the AI incorrectly identifying which party Pokémon are healthy enough to switch in.
+
+**Fix:** Edit `FindEnemyMonsWithAtLeastQuarterMaxHP` in [engine/battle/ai/switch.asm](https://github.com/pret/pokecrystal/blob/master/engine/battle/ai/switch.asm):
+
+```diff
+	push hl
+	push bc
+	ld b, [hl]
+	inc hl
+	ld c, [hl]
+	inc hl
+	inc hl
+; hl = MaxHP + 1
+; bc = [CurHP] * 4
+-; BUG: Should be a double left shift to multiply by 4, rather than a double right shift.
+-	srl c
++	sla c
+	rl b
+-	srl c
++	sla c
+	rl b
+```
+
+
 ### AI use of Full Heal or Full Restore does not cure Nightmare status
 
 ([Video](https://www.youtube.com/watch?v=rGqu3d3pdok&t=322))
