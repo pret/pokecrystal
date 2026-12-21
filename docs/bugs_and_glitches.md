@@ -1421,7 +1421,7 @@ There is an incorrect assumption about this function made in the AI related code
 
 ### Switch AI incorrectly calculates if a Pokémon has at least a quarter of their max HP
 
-In `FindEnemyMonsWithAtLeastQuarterMaxHP`, the AI intends to check if a Pokémon has over 1/4 HP, but this operation is bugged. For Pokémon with >=256 HP, the function correctly identifies these Pokémon as having over 1/4 HP. However, for Pokémon with <256 HP, the function instead finds Pokémon whose current HP is not divisible by 4. This bug results in the AI incorrectly identifying which party Pokémon are healthy enough to switch in.
+When an enemy Pokémon has less than 256 HP, the switch AI should check whether they have at least a quarter left, but it instead checks whether their current HP is not divisible by 4.
 
 **Fix:** Edit `FindEnemyMonsWithAtLeastQuarterMaxHP` in [engine/battle/ai/switch.asm](https://github.com/pret/pokecrystal/blob/master/engine/battle/ai/switch.asm):
 
