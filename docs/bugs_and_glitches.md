@@ -1420,7 +1420,7 @@ There is an incorrect assumption about this function made in the AI related code
 ```
 
 
-### AI incorrectly calculates if a Pokémon has at least a quarter of its max HP
+### AI incorrectly checks if a Pokémon has at least a quarter of its max HP
 
 When an enemy Pokémon has less than 256 HP, the switch AI should check whether it has at least a quarter left, but it instead checks whether its current HP is not divisible by 4.
 
