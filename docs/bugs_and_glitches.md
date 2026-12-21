@@ -57,6 +57,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [AI does not discourage Nightmare if the player has any status condition](#ai-does-not-discourage-nightmare-if-the-player-has-any-status-condition)
   - [AI does not discourage Future Sight when it's already been used](#ai-does-not-discourage-future-sight-when-its-already-been-used)
   - [AI makes a false assumption about `CheckTypeMatchup`](#ai-makes-a-false-assumption-about-checktypematchup)
+  - [AI incorrectly checks if a Pokémon has at least a quarter of its max HP](#ai-incorrectly-checks-if-a-pok%C3%A9mon-has-at-least-a-quarter-of-its-max-HP)
   - [AI use of Full Heal or Full Restore does not cure Nightmare status](#ai-use-of-full-heal-or-full-restore-does-not-cure-nightmare-status)
   - [AI use of Full Heal does not cure confusion status](#ai-use-of-full-heal-does-not-cure-confusion-status)
   - [AI use of Full Heal or Full Restore does not cure Attack or Speed drops from burn or paralysis](#ai-use-of-full-heal-or-full-restore-does-not-cure-attack-or-speed-drops-from-Burn-or-Paralysis)
@@ -1419,9 +1420,9 @@ There is an incorrect assumption about this function made in the AI related code
 ```
 
 
-### Switch AI incorrectly calculates if a Pokémon has at least a quarter of their max HP
+### AI incorrectly calculates if a Pokémon has at least a quarter of its max HP
 
-When an enemy Pokémon has less than 256 HP, the switch AI should check whether they have at least a quarter left, but it instead checks whether their current HP is not divisible by 4.
+When an enemy Pokémon has less than 256 HP, the switch AI should check whether it has at least a quarter left, but it instead checks whether its current HP is not divisible by 4.
 
 **Fix:** Edit `FindEnemyMonsWithAtLeastQuarterMaxHP` in [engine/battle/ai/switch.asm](https://github.com/pret/pokecrystal/blob/master/engine/battle/ai/switch.asm):
 
@@ -1435,7 +1436,7 @@ When an enemy Pokémon has less than 256 HP, the switch AI should check whether 
 	inc hl
 ; hl = MaxHP + 1
 ; bc = [CurHP] * 4
--; BUG: Switch AI incorrectly calculates if a Pokémon has at least a quarter of their max HP (see docs/bugs_and_glitches.md)
+-; BUG: AI incorrectly checks if a Pokémon has at least a quarter of its max HP (see docs/bugs_and_glitches.md)
 -	srl c
 +	sla c
 	rl b
