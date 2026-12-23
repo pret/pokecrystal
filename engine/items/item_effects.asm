@@ -510,6 +510,28 @@ PokeBallEffect:
 
 	call ClearSprites
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_CONTEST
+	jr z, .skip_catch_exp
+
+	; Award the same EXP as defeating the wild Pokémon. GiveExperiencePoints
+	; overwrites these, but the caught mon still needs them.
+	ld a, [wCurPartySpecies]
+	push af
+	ld a, [wCurPartyLevel]
+	push af
+	ld a, [wTempSpecies]
+	push af
+	farcall GiveExperiencePoints
+	pop af
+	ld [wTempSpecies], a
+	pop af
+	ld [wCurPartyLevel], a
+	pop af
+	ld [wCurPartySpecies], a
+	call ClearSprites
+
+.skip_catch_exp
 	ld a, [wTempSpecies]
 	dec a
 	call CheckCaughtMon
@@ -554,8 +576,6 @@ PokeBallEffect:
 	call ClearSprites
 
 	predef TryAddMonToParty
-
-	farcall AddCaughtMonExp
 
 	farcall SetCaughtData
 
