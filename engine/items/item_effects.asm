@@ -555,6 +555,8 @@ PokeBallEffect:
 
 	predef TryAddMonToParty
 
+	farcall AddCaughtMonExp
+
 	farcall SetCaughtData
 
 	ld a, [wCurItem]
