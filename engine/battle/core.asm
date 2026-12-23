@@ -2417,6 +2417,7 @@ WinTrainerBattle:
 	ret
 
 .give_money
+	call .DoubleReward
 	ld a, [wAmuletCoin]
 	and a
 	call nz, .DoubleReward
