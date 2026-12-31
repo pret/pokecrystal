@@ -144,7 +144,11 @@ rgbdscheck.o: rgbdscheck.asm
 # This has to happen before the rules are processed, since that's when scan_includes is run.
 ifeq (,$(filter clean tidy tools,$(MAKECMDGOALS)))
 
-$(info $(shell $(MAKE) -C tools))
+# A submake run via shell does not inherit command line overrides through MAKEFLAGS.
+ifeq ($(origin CC),command line)
+tools_cc := CC="$(CC)"
+endif
+$(info $(shell $(MAKE) -C tools $(tools_cc)))
 
 # The dep rules have to be explicit or else missing files won't be reported.
 # As a side effect, they're evaluated immediately instead of when the rule is invoked.

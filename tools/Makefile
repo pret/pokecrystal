@@ -1,6 +1,8 @@
 .PHONY: all clean
 
+ifneq (,$(filter default undefined,$(origin CC)))
 CC := gcc
+endif
 CFLAGS := -O3 -std=c17 -Wall -Wextra -pedantic
 
 tools := \
